@@ -1,0 +1,20 @@
+[
+["sec","draft-ietf-spring-srv6-security","SRv6 security","srv6","Threats and defences for SRv6 domains, starting with filtering SIDs at the edge.","active"],
+["iw","draft-ietf-spring-srv6-mpls-interworking","SRv6/MPLS interworking","srv6","New behaviours that stitch SRv6 and MPLS domains into one path, for gradual migration.","active"],
+["yang","draft-ietf-spring-srv6-yang-base","SRv6 YANG","srv6","A common configuration model for SRv6.","active"],
+["ai","draft-ietf-srv6ops-srv6-ai-backend","SRv6 for AI clusters","svc","Network cards write the path; the fabric keeps no per-flow state. Adopted by the SRV6OPS group.","active"],
+["dep","draft-ietf-srv6ops-srv6-deployment","SRv6 deployment","srv6","Migration recipes from MPLS, SR-MPLS and VXLAN.","active"],
+["addr","draft-ietf-srv6ops-srv6addressing","SRv6 addressing","srv6","Recommendations for blocks, sets and node IDs that summarise well.","active"],
+["cs","draft-ietf-spring-cs-sr-policy","Circuit-style policies","arch","Persistent, bandwidth-guaranteed, two-way SR paths that behave like leased circuits.","active"],
+["mup","draft-ietf-dmm-mup-architecture","Mobile user plane","svc","Turns mobile session information into routing information, to avoid a detour through a far anchor.","active"],
+["egr","draft-ietf-rtgwg-srv6-egress-protection","Egress protection","oam","Protects the last router with a mirror SID, the case TI-LFA does not cover.","active"],
+["pt","draft-filsfils-ippm-path-tracing","Path tracing","oam","Records interface IDs, delay and load per hop in a 40-byte extension header. Individual draft.","active"],
+["stamp","draft-ietf-spring-stamp-srpm-srv6","STAMP for SRv6","oam","Active performance measurement along SRv6 paths.","active"],
+["psd","draft-ietf-mpls-mna-ps-hdr","MNA post-stack header","mpls","Moves larger MPLS action data behind the label stack.","active"],
+["optic","draft-ietf-spring-srv6-inter-layer-programming","Inter-layer programming","svc","A behaviour that steers packets straight into an underlying connection such as an optical one.","active"],
+["pyang","draft-ietf-spring-sr-policy-yang","SR Policy YANG","arch","Configuration model for SR policies.","active"],
+["ins","draft-voyer-6man-extension-header-insertion","SRH insertion","srv6","Documented adding an SRH to a packet mid-path. Clashed with the IPv6 rule that routers along the way do not insert extension headers.","ended"],
+["srm6","draft-bonica-spring-sr-mapped-six","SRm6","srv6","Segment routing mapped to IPv6 with a compact header. Its CRH part lived on as RFC 9631.","ended"],
+["gsrv6","draft-cl-spring-generalized-srv6-for-cmpr","G-SRv6","srv6","One of the compression proposals. Its replace idea became REPLACE-CSID in RFC 9800.","merged"],
+["usid","draft-filsfils-spring-net-pgm-extension-srv6-usid","SRv6 uSID","srv6","The micro-SID proposal. Its shift idea became NEXT-CSID in RFC 9800.","merged"]
+]

@@ -1,24 +1,36 @@
 # Segment Routing Atlas
 
-A mobile-first, animated visual guide to telco **IP/MPLS** transport — from simple first principles (*"give the packet the map"*) through **SR-MPLS**, **SRv6**, **RFC 9800 uSID compression**, router **ASIC silicon chips**, **Cisco vs Huawei vs Juniper industry splits**, **2018–2026 IETF standards**, **5G mobile slicing**, **IPoDWDM 800G ZR+ optics**, and **AI GPU Clos fabrics**.
+A visual, interactive explanation of segment routing, from "why does a router pick this road?" to the bits on the wire, the standards, and where the industry is today.
 
-**Live Site:** [https://amilawjsr.github.io/segment-routing-atlas/](https://amilawjsr.github.io/segment-routing-atlas/)
+**Live site:** https://amilawjsr.github.io/segment-routing-atlas/
 
-## Guided 8-Chapter Learning Flow
+| View | What it does |
+| --- | --- |
+| **Story** | 25 steps on one small network. Arrow keys or Next to move, click anything for detail, scroll or pinch to zoom. |
+| **Lab** | Build a path or break a link, then look at the same moment as a network, a router, a packet, or bits. |
+| **Standards** | 63 RFCs and 18 drafts by year and topic, with what each one builds on. Play the history, or select one to see its connections. |
+| **Industry** | The open disagreements drawn side by side, who built what, and who says they run it. |
+| **Papers** | The research, reduced to the question asked and what was found. |
+| **Glossary** | Every term with a picture on the same network. |
 
-| # | Chapter | What You Visually Experience |
-| --- | --- | --- |
-| `01` | **What Is Segment Routing?** | Animated boarding-pass analogy + clickable end-to-end architecture stack |
-| `02` | **From IP & MPLS to SR** | Add routers to see `O(N²)` RSVP-TE state bloat; **Cut Main Fiber** for `<50ms` TI-LFA (`RFC 9855`) |
-| `03` | **How Packets Travel** | Live popping **SR-MPLS** stack, sliding **`SHIFT << 16` uSID** tiles (`RFC 9800`), SRv6 SRH, G-SRv6 & control plane |
-| `04` | **Inside the Router & Chip** | Zoom **`1× Rack → 10× Line Card → 100× Silicon ASIC`**, live 6-stage pipeline & 4 real chips |
-| `05` | **The Industry Splits** | Animated head-to-head comparisons: `uSID vs G-SRv6`, `H.Insert & CRH`, `Flex-Algo vs VTN`, `SRv6 vs MPLS MNA` |
-| `06` | **IETF Standards Atlas** | Large, tap-friendly 2018–2026 card atlas with interactive `Builds On` / `Enables` dependency tracing |
-| `07` | **5G Mobile & Slicing** | Legacy GTP-U tromboning vs direct **RFC 9433 SRv6 MUP** edge breakout across `uRLLC` / `eMBB` / `mMTC` |
-| `08` | **Optical Fiber & AI Fabrics** | Animated collapse of OTN shelves into **`800G ZR+`** router lasers + AI GPU static uSID Clos spraying |
+## Accuracy
 
-## Tech Stack
+Nothing on the network map is a canned animation. `src/net/` holds a small forwarding simulator: real shortest paths, real TI-LFA repairs, and real headers for SR-MPLS, SRv6 with a routing header, NEXT-CSID (uSID) and REPLACE-CSID. Tests check that all four encodings follow the same path and that every single-link failure is repaired.
 
-- **React 19 + TypeScript + Vite 6 + Motion (`motion/react`)**
-- **Vanilla Modern CSS** (*Archival Paper* light theme + *Blueprint Slate* dark drafting theme, `16–18px` body text, `44–48px` touch targets, `100dvh` safe-area chrome, slide-over `<dialog>` Journey Drawer)
-- **GitHub Actions → GitHub Pages** (`base: './'`, hash routing)
+- RFC and draft titles, dates, categories, updates and normative references are generated from the RFC Editor and the IETF Datatracker into `src/data/generated.json`.
+- One-line summaries in `curated.json` and `drafts.json`, deployment claims in `evidence.ts`, and papers in `papers.ts` are written by hand. Each claim links to its source, and the type of source is shown.
+- The network, its costs, delays, labels and addresses are invented for teaching.
+
+## Develop
+
+Node 22.18 or newer.
+
+```bash
+npm install
+npm run dev
+npm test             # simulator checks
+npm run build
+npm run standards    # refresh RFC and draft data (needs internet)
+```
+
+Pushing to `main` runs the tests, then builds and deploys to GitHub Pages.

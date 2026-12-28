@@ -1,15 +1,19 @@
 {
   "name": "segment-routing-atlas",
   "private": true,
-  "version": "1.0.0",
+  "version": "3.0.0",
   "type": "module",
-  "description": "Interactive visual atlas of Telco IP/MPLS, SR-MPLS, SRv6, uSID compression, IETF standards, industry splits, 5G/Optical/DC transport, and router ASIC pipelines",
+  "description": "Segment routing explained visually: guided story, packet lab, standards map",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test src/net/sim.test.ts",
+    "standards": "node scripts/build-standards.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource/atkinson-hyperlegible-mono": "^6.0.0",
     "motion": "^12.4.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

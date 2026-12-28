@@ -1,172 +1,91 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { getRealm, REALMS, type RealmId } from './data/realms';
-import { TopRail } from './components/chrome/TopRail';
-import { BottomDock } from './components/chrome/BottomDock';
-import { AtlasMapModal } from './components/chrome/AtlasMapModal';
-import { StartBigPictureRealm } from './realms/StartBigPictureRealm';
-import { FirstPrinciplesRealm } from './realms/FirstPrinciplesRealm';
-import { PacketAnatomyRealm } from './realms/PacketAnatomyRealm';
-import { AsicPipelineRealm } from './realms/AsicPipelineRealm';
-import { IndustrySplitsRealm } from './realms/IndustrySplitsRealm';
-import { StandardsConstellationRealm } from './realms/StandardsConstellationRealm';
-import { MobileCoreRealm } from './realms/MobileCoreRealm';
-import { OpticalDcRealm } from './realms/OpticalDcRealm';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { AtlasContext, type Item } from './ui/context';
+import { Icon } from './ui/bits';
+import { Drawer } from './ui/Drawer';
+import { Search } from './ui/Search';
+import { Story } from './views/Story';
+import { Lab } from './views/Lab';
+import { Standards } from './views/Standards';
+import { Industry } from './views/Industry';
+import { Papers } from './views/Papers';
+import { Glossary } from './views/Glossary';
 
-const LEGACY_MAP: Record<string, RealmId> = {
-  atlas: 'start',
-  'first-principles': 'evolution',
-  'packet-lab': 'packets',
-  'asic-die': 'silicon',
-  'industry-splits': 'splits',
+const VIEWS = ['story', 'lab', 'standards', 'industry', 'papers', 'glossary'] as const;
+type View = (typeof VIEWS)[number];
+const NAME: Record<View, string> = { story: 'Story', lab: 'Lab', standards: 'Standards', industry: 'Industry', papers: 'Papers', glossary: 'Glossary' };
+/** Links to the previous version of the site keep working. */
+const OLD: Record<string, string> = {
+  start: 'story/1', atlas: 'story/1', evolution: 'story/2', 'first-principles': 'story/2', packets: 'lab', 'packet-lab': 'lab', silicon: 'lab', 'asic-die': 'lab',
+  splits: 'industry', 'industry-splits': 'industry', 'mobile-5g': 'story/23', 'optical-dc': 'story/24',
 };
-
-const VALID_IDS = new Set<RealmId>(REALMS.map((r) => r.id));
-
-function parseHashRealm(): RealmId {
-  const raw = window.location.hash.replace(/^#\/?/, '').trim();
-  if (raw in LEGACY_MAP) return LEGACY_MAP[raw];
-  return VALID_IDS.has(raw as RealmId) ? (raw as RealmId) : 'start';
-}
+const read = (): { view: View; arg?: string } => {
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  const [v, arg] = (OLD[raw] ?? raw).split('/');
+  return (VIEWS as readonly string[]).includes(v) ? { view: v as View, arg } : { view: 'story', arg: '1' };
+};
+const store = (k: string, v?: string): string | null => { try { if (v !== undefined) localStorage.setItem(k, v); return localStorage.getItem(k); } catch { return null; } };
 
 export const App: React.FC = () => {
-  const [activeRealm, setActiveRealm] = useState<RealmId>(() => parseHashRealm());
-  const [isPaused, setIsPaused] = useState(false);
-  const [mapOpen, setMapOpen] = useState(false);
-  const [theme, setTheme] = useState<'paper' | 'blueprint'>(() => {
-    try {
-      const saved = window.localStorage.getItem('sr-atlas-theme');
-      if (saved === 'blueprint' || saved === 'paper') return saved;
-    } catch {
-      // ignore storage errors
-    }
-    return 'paper';
-  });
-  const [visited, setVisited] = useState<RealmId[]>(() => {
-    try {
-      const raw = window.localStorage.getItem('sr-atlas-visited-v2');
-      if (raw) {
-        const parsed = JSON.parse(raw) as RealmId[];
-        if (Array.isArray(parsed)) return Array.from(new Set(['start', ...parsed]));
-      }
-    } catch {
-      // ignore
-    }
-    return ['start'];
-  });
+  const [route, setRoute] = useState(read);
+  const [stack, setStack] = useState<Item[]>([]);
+  const [find, setFind] = useState(false);
+  const [still, setStill] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [dark, setDark] = useState(() => { const s = store('sr-atlas-theme-3'); return s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; });
 
+  useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; }, [dark]);
+  useEffect(() => { document.title = route.view === 'story' ? 'Segment Routing Atlas' : `${NAME[route.view]} | Segment Routing Atlas`; }, [route.view]);
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    try {
-      window.localStorage.setItem('sr-atlas-theme', theme);
-    } catch {
-      // ignore
-    }
-  }, [theme]);
-
-  useEffect(() => {
-    const realm = getRealm(activeRealm);
-    document.title =
-      activeRealm === 'start'
-        ? 'Segment Routing Atlas — Visual Guide from First Principles to Silicon'
-        : `${realm.title} | Segment Routing Atlas`;
-    setVisited((prev) => {
-      if (prev.includes(activeRealm)) return prev;
-      const next = [...prev, activeRealm];
-      try {
-        window.localStorage.setItem('sr-atlas-visited-v2', JSON.stringify(next));
-      } catch {
-        // ignore
-      }
-      return next;
-    });
-  }, [activeRealm]);
-
-  const navigate = useCallback((id: RealmId) => {
-    setActiveRealm(id);
-    if (window.location.hash !== `#/${id}`) {
-      window.location.hash = `#/${id}`;
-    }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    const h = () => { setRoute((old) => { const n = read(); if (n.view !== old.view) setStack([]); return n; }); };
+    const m = matchMedia('(prefers-reduced-motion: reduce)');
+    const c = () => setStill(m.matches);
+    window.addEventListener('hashchange', h); m.addEventListener('change', c);
+    return () => { window.removeEventListener('hashchange', h); m.removeEventListener('change', c); };
   }, []);
-
   useEffect(() => {
-    const onHash = () => setActiveRealm(parseHashRealm());
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) {
-        return;
-      }
-      if (e.key === 'm' || e.key === 'M') {
-        e.preventDefault();
-        setMapOpen((o) => !o);
-      } else if (e.key === ' ' && target?.tagName !== 'BUTTON' && target?.tagName !== 'A') {
-        e.preventDefault();
-        setIsPaused((p) => !p);
-      } else if (e.key === 'ArrowRight' && !mapOpen) {
-        const idx = REALMS.findIndex((r) => r.id === activeRealm);
-        if (idx < REALMS.length - 1) navigate(REALMS[idx + 1].id);
-      } else if (e.key === 'ArrowLeft' && !mapOpen) {
-        const idx = REALMS.findIndex((r) => r.id === activeRealm);
-        if (idx > 0) navigate(REALMS[idx - 1].id);
-      }
+    const k = (e: KeyboardEvent) => {
+      const typing = (e.target as HTMLElement).tagName === 'INPUT';
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); setFind(true); }
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [activeRealm, mapOpen, navigate]);
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, []);
 
+  const open = useCallback((i: Item) => setStack((s) => (JSON.stringify(s[s.length - 1]) === JSON.stringify(i) ? s : [...s, i])), []);
+  const go = useCallback((h: string) => { window.location.hash = `#/${h}`; }, []);
+  const close = useCallback(() => setStack([]), []);
+  const ctx = useMemo(() => ({ open, go, still }), [open, go, still]);
+  const { view, arg } = route;
+  const tabs = (cls: string) => (
+    <nav className={`tabs ${cls}`} aria-label="Sections">
+      {VIEWS.map((v) => <a key={v} href={`#/${v}`} aria-current={v === view ? 'page' : undefined}><Icon n={v} />{NAME[v]}</a>)}
+    </nav>
+  );
   return (
-    <div className="app-shell">
-      <TopRail
-        activeRealm={activeRealm}
-        onOpenMap={() => setMapOpen(true)}
-        isPaused={isPaused}
-        onTogglePause={() => setIsPaused((p) => !p)}
-        theme={theme}
-        onToggleTheme={() => setTheme((t) => (t === 'paper' ? 'blueprint' : 'paper'))}
-      />
-
-      <main>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeRealm}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {activeRealm === 'start' && (
-              <StartBigPictureRealm isPaused={isPaused} onNavigate={navigate} />
-            )}
-            {activeRealm === 'evolution' && <FirstPrinciplesRealm isPaused={isPaused} />}
-            {activeRealm === 'packets' && <PacketAnatomyRealm isPaused={isPaused} />}
-            {activeRealm === 'silicon' && <AsicPipelineRealm isPaused={isPaused} />}
-            {activeRealm === 'splits' && <IndustrySplitsRealm isPaused={isPaused} />}
-            {activeRealm === 'standards' && <StandardsConstellationRealm />}
-            {activeRealm === 'mobile-5g' && <MobileCoreRealm isPaused={isPaused} />}
-            {activeRealm === 'optical-dc' && <OpticalDcRealm isPaused={isPaused} />}
-          </motion.div>
-        </AnimatePresence>
-      </main>
-
-      <BottomDock
-        activeRealm={activeRealm}
-        onNavigate={navigate}
-        onOpenMap={() => setMapOpen(true)}
-      />
-
-      <AtlasMapModal
-        open={mapOpen}
-        onClose={() => setMapOpen(false)}
-        activeRealm={activeRealm}
-        visited={visited}
-        onNavigate={navigate}
-      />
-    </div>
+    <AtlasContext.Provider value={ctx}>
+      <div className="shell">
+        <header className="top">
+          <div className="brand">
+            <svg viewBox="0 0 34 34" width="32" height="32" aria-hidden="true"><path d="M7 25 15 9l6 14 7-14" fill="none" stroke="var(--ink)" strokeWidth="3.4" strokeLinejoin="round" strokeLinecap="round" /><circle cx="7" cy="25" r="4.4" fill="var(--node)" /><circle cx="15" cy="9" r="4.4" fill="var(--mark)" stroke="var(--ink)" strokeWidth="1.6" /><circle cx="28" cy="9" r="4.4" fill="var(--svc)" /></svg>
+            <span>Segment Routing Atlas</span>
+          </div>
+          {tabs('')}
+          <div className="top-tools">
+            <button type="button" className="btn" onClick={() => setFind(true)} aria-label="Search"><Icon n="find" /><span className="find-lbl">Search</span></button>
+            <button type="button" className="btn icon" onClick={() => setDark((d) => { store('sr-atlas-theme-3', d ? 'light' : 'dark'); return !d; })} aria-label={dark ? 'Use light colours' : 'Use dark colours'}><Icon n={dark ? 'sun' : 'moon'} /></button>
+          </div>
+        </header>
+        <main style={{ minHeight: 0 }}>
+          {view === 'story' && <Story step={Number(arg ?? 1) - 1 || 0} />}
+          {view === 'lab' && <Lab />}
+          {view === 'standards' && <Standards focus={arg} />}
+          {view === 'industry' && <Industry />}
+          {view === 'papers' && <Papers />}
+          {view === 'glossary' && <Glossary />}
+        </main>
+        {tabs('foot')}
+      </div>
+      {stack.length > 0 && <Drawer item={stack[stack.length - 1]} canBack={stack.length > 1} onBack={() => setStack((s) => s.slice(0, -1))} onClose={close} />}
+      {find && <Search onClose={() => setFind(false)} />}
+    </AtlasContext.Provider>
   );
 };

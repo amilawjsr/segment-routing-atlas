@@ -1,0 +1,954 @@
+{
+ "asOf": "2026-12-28",
+ "rfcs": {
+  "7855": {
+   "title": "Source Packet Routing in Networking (SPRING) Problem Statement and Requirements",
+   "date": "2016-05",
+   "group": "Source Packet Routing in Networking",
+   "status": "INFORMATIONAL",
+   "cat": "Informational",
+   "updates": [],
+   "refs": []
+  },
+  "8287": {
+   "title": "Label Switched Path (LSP) Ping/Traceroute for Segment Routing (SR) IGP-Prefix and IGP-Adjacency Segment Identifiers (SIDs) with MPLS Data Planes",
+   "date": "2017-12",
+   "group": "Multiprotocol Label Switching",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": []
+  },
+  "8355": {
+   "title": "Resiliency Use Cases in Source Packet Routing in Networking (SPRING) Networks",
+   "date": "2018-03",
+   "group": "Source Packet Routing in Networking",
+   "status": "INFORMATIONAL",
+   "cat": "Informational",
+   "updates": [],
+   "refs": [
+    "7855"
+   ]
+  },
+  "8402": {
+   "title": "Segment Routing Architecture",
+   "date": "2018-07",
+   "group": "Source Packet Routing in Networking",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": []
+  },
+  "8491": {
+   "title": "Signaling Maximum SID Depth (MSD) Using IS-IS",
+   "date": "2018-11",
+   "group": "Link State Routing",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402"
+   ]
+  },
+  "8604": {
+   "title": "Interconnecting Millions of Endpoints with Segment Routing",
+   "date": "2019-06",
+   "group": "INDEPENDENT",
+   "status": "INFORMATIONAL",
+   "cat": "Informational",
+   "updates": [],
+   "refs": []
+  },
+  "8660": {
+   "title": "Segment Routing with the MPLS Data Plane",
+   "date": "2019-12",
+   "group": "Source Packet Routing in Networking",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402"
+   ]
+  },
+  "8661": {
+   "title": "Segment Routing MPLS Interworking with LDP",
+   "date": "2019-12",
+   "group": "Source Packet Routing in Networking",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8660"
+   ]
+  },
+  "8662": {
+   "title": "Entropy Label for Source Packet Routing in Networking (SPRING) Tunnels",
+   "date": "2019-12",
+   "group": "Multiprotocol Label Switching",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8660"
+   ]
+  },
+  "8663": {
+   "title": "MPLS Segment Routing over IP",
+   "date": "2019-12",
+   "group": "Multiprotocol Label Switching",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8660"
+   ]
+  },
+  "8664": {
+   "title": "Path Computation Element Communication Protocol (PCEP) Extensions for Segment Routing",
+   "date": "2019-12",
+   "group": "Path Computation Element",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [
+    "8408"
+   ],
+   "refs": [
+    "8402",
+    "8491",
+    "8660"
+   ]
+  },
+  "8665": {
+   "title": "OSPF Extensions for Segment Routing",
+   "date": "2019-12",
+   "group": "Open Shortest Path First IGP",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8660",
+    "8661"
+   ]
+  },
+  "8666": {
+   "title": "OSPFv3 Extensions for Segment Routing",
+   "date": "2019-12",
+   "group": "Link State Routing",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8661",
+    "8665"
+   ]
+  },
+  "8667": {
+   "title": "IS-IS Extensions for Segment Routing",
+   "date": "2019-12",
+   "group": "Link State Routing",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8660",
+    "8661",
+    "8665"
+   ]
+  },
+  "8669": {
+   "title": "Segment Routing Prefix Segment Identifier Extensions for BGP",
+   "date": "2019-12",
+   "group": "Inter-Domain Routing",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8660"
+   ]
+  },
+  "8670": {
+   "title": "BGP Prefix Segment in Large-Scale Data Centers",
+   "date": "2019-12",
+   "group": "Source Packet Routing in Networking",
+   "status": "INFORMATIONAL",
+   "cat": "Informational",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8669"
+   ]
+  },
+  "8754": {
+   "title": "IPv6 Segment Routing Header (SRH)",
+   "date": "2020-03",
+   "group": "IPv6 Maintenance",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402"
+   ]
+  },
+  "8986": {
+   "title": "Segment Routing over IPv6 (SRv6) Network Programming",
+   "date": "2021-02",
+   "group": "Source Packet Routing in Networking",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8754"
+   ]
+  },
+  "9020": {
+   "title": "YANG Data Model for Segment Routing",
+   "date": "2021-05",
+   "group": "Source Packet Routing in Networking",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8660",
+    "8661",
+    "8665",
+    "8667",
+    "8669"
+   ]
+  },
+  "9085": {
+   "title": "Border Gateway Protocol - Link State (BGP-LS) Extensions for Segment Routing",
+   "date": "2021-08",
+   "group": "Inter-Domain Routing",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8665",
+    "8666",
+    "8667"
+   ]
+  },
+  "9087": {
+   "title": "Segment Routing Centralized BGP Egress Peer Engineering",
+   "date": "2021-08",
+   "group": "Source Packet Routing in Networking",
+   "status": "INFORMATIONAL",
+   "cat": "Informational",
+   "updates": [],
+   "refs": [
+    "8402"
+   ]
+  },
+  "9252": {
+   "title": "BGP Overlay Services Based on Segment Routing over IPv6 (SRv6)",
+   "date": "2022-07",
+   "group": "BGP Enabled ServiceS",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8669",
+    "8754",
+    "8986"
+   ]
+  },
+  "9256": {
+   "title": "Segment Routing Policy Architecture",
+   "date": "2022-07",
+   "group": "Source Packet Routing in Networking",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [
+    "8402"
+   ],
+   "refs": [
+    "8402",
+    "8660",
+    "8754",
+    "8986"
+   ]
+  },
+  "9259": {
+   "title": "Operations, Administration, and Maintenance (OAM) in Segment Routing over IPv6 (SRv6)",
+   "date": "2022-06",
+   "group": "IPv6 Maintenance",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8754",
+    "8986"
+   ]
+  },
+  "9350": {
+   "title": "IGP Flexible Algorithm",
+   "date": "2023-02",
+   "group": "Link State Routing",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8660",
+    "8665",
+    "8666",
+    "8667",
+    "9352"
+   ]
+  },
+  "9352": {
+   "title": "IS-IS Extensions to Support Segment Routing over the IPv6 Data Plane",
+   "date": "2023-02",
+   "group": "Link State Routing",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [
+    "7370"
+   ],
+   "refs": [
+    "8402",
+    "8491",
+    "8665",
+    "8667",
+    "8754",
+    "8986",
+    "9259",
+    "9350"
+   ]
+  },
+  "9433": {
+   "title": "Segment Routing over IPv6 for the Mobile User Plane",
+   "date": "2023-07",
+   "group": "Distributed Mobility Management",
+   "status": "INFORMATIONAL",
+   "cat": "Informational",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8754",
+    "8986",
+    "9256"
+   ]
+  },
+  "9487": {
+   "title": "Export of Segment Routing over IPv6 Information in IP Flow Information Export (IPFIX)",
+   "date": "2023-11",
+   "group": "Operations and Management Area Working Group",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8754"
+   ]
+  },
+  "9491": {
+   "title": "Integration of the Network Service Header (NSH) and Segment Routing for Service Function Chaining (SFC)",
+   "date": "2023-11",
+   "group": "Source Packet Routing in Networking",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8660",
+    "8663",
+    "8665",
+    "8667",
+    "8754"
+   ]
+  },
+  "9502": {
+   "title": "IGP Flexible Algorithm in IP Networks",
+   "date": "2023-11",
+   "group": "Link State Routing",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "9350",
+    "9352"
+   ]
+  },
+  "9503": {
+   "title": "Simple Two-Way Active Measurement Protocol (STAMP) Extensions for Segment Routing Networks",
+   "date": "2023-11",
+   "group": "IP Performance Measurement",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": []
+  },
+  "9513": {
+   "title": "OSPFv3 Extensions for Segment Routing over IPv6 (SRv6)",
+   "date": "2023-12",
+   "group": "Link State Routing",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8665",
+    "8666",
+    "8754",
+    "8986",
+    "9259",
+    "9350",
+    "9352"
+   ]
+  },
+  "9514": {
+   "title": "Border Gateway Protocol - Link State (BGP-LS) Extensions for Segment Routing over IPv6 (SRv6)",
+   "date": "2023-12",
+   "group": "Inter-Domain Routing",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8986",
+    "9085",
+    "9352",
+    "9513"
+   ]
+  },
+  "9524": {
+   "title": "Segment Routing Replication for Multipoint Service Delivery",
+   "date": "2024-02",
+   "group": "Source Packet Routing in Networking",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8754",
+    "8986",
+    "9259"
+   ]
+  },
+  "9543": {
+   "title": "A Framework for Network Slices in Networks Built from IETF Technologies",
+   "date": "2024-03",
+   "group": "Traffic Engineering Architecture and Signaling",
+   "status": "INFORMATIONAL",
+   "cat": "Informational",
+   "updates": [],
+   "refs": []
+  },
+  "9545": {
+   "title": "Path Segment Identifier in MPLS-Based Segment Routing Networks",
+   "date": "2024-02",
+   "group": "Source Packet Routing in Networking",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8660"
+   ]
+  },
+  "9602": {
+   "title": "Segment Routing over IPv6 (SRv6) Segment Identifiers in the IPv6 Addressing Architecture",
+   "date": "2024-10",
+   "group": "IPv6 Maintenance",
+   "status": "INFORMATIONAL",
+   "cat": "Informational",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8754",
+    "8986"
+   ]
+  },
+  "9603": {
+   "title": "Path Computation Element Communication Protocol (PCEP) Extensions for IPv6 Segment Routing",
+   "date": "2024-07",
+   "group": "Path Computation Element",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8491",
+    "8664",
+    "8986",
+    "9514"
+   ]
+  },
+  "9604": {
+   "title": "Carrying Binding Label/SID in PCE-Based Networks",
+   "date": "2024-08",
+   "group": "Path Computation Element",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8664",
+    "8986",
+    "9603"
+   ]
+  },
+  "9631": {
+   "title": "The IPv6 Compact Routing Header (CRH)",
+   "date": "2024-08",
+   "group": "IPv6 Maintenance",
+   "status": "EXPERIMENTAL",
+   "cat": "Experimental",
+   "updates": [],
+   "refs": []
+  },
+  "9723": {
+   "title": "BGP Colored Prefix Routing (CPR) for Services Based on Segment Routing over IPv6 (SRv6)",
+   "date": "2025-05",
+   "group": "Inter-Domain Routing",
+   "status": "INFORMATIONAL",
+   "cat": "Informational",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8754",
+    "8986",
+    "9252",
+    "9256"
+   ]
+  },
+  "9779": {
+   "title": "Performance Measurement for Segment Routing Networks with the MPLS Data Plane",
+   "date": "2025-05",
+   "group": "Multiprotocol Label Switching",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": []
+  },
+  "9789": {
+   "title": "MPLS Network Actions (MNAs) Framework",
+   "date": "2025-07",
+   "group": "Multiprotocol Label Switching",
+   "status": "INFORMATIONAL",
+   "cat": "Informational",
+   "updates": [],
+   "refs": []
+  },
+  "9800": {
+   "title": "Compressed SRv6 Segment List Encoding",
+   "date": "2025-06",
+   "group": "Source Packet Routing in Networking",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [
+    "8754"
+   ],
+   "refs": [
+    "8402",
+    "8754",
+    "8986"
+   ]
+  },
+  "9819": {
+   "title": "Argument Signaling for BGP Services in Segment Routing over IPv6 (SRv6)",
+   "date": "2025-07",
+   "group": "BGP Enabled ServiceS",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [
+    "9252"
+   ],
+   "refs": [
+    "8402",
+    "8986",
+    "9252"
+   ]
+  },
+  "9830": {
+   "title": "Advertising Segment Routing Policies in BGP",
+   "date": "2025-09",
+   "group": "Inter-Domain Routing",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [
+    "9012"
+   ],
+   "refs": [
+    "8402",
+    "8660",
+    "8754",
+    "8986",
+    "9256"
+   ]
+  },
+  "9831": {
+   "title": "Segment Type Extensions for BGP Segment Routing (SR) Policy",
+   "date": "2025-09",
+   "group": "Inter-Domain Routing",
+   "status": "EXPERIMENTAL",
+   "cat": "Experimental",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8660",
+    "8754",
+    "8986",
+    "9256",
+    "9830"
+   ]
+  },
+  "9843": {
+   "title": "IGP Flexible Algorithms: Bandwidth, Delay, Metrics, and Constraints",
+   "date": "2025-09",
+   "group": "Link State Routing",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [
+    "9350"
+   ],
+   "refs": [
+    "9350"
+   ]
+  },
+  "9855": {
+   "title": "Topology Independent Fast Reroute Using Segment Routing",
+   "date": "2025-10",
+   "group": "Routing Area Working Group",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8660",
+    "8754",
+    "8986"
+   ]
+  },
+  "9857": {
+   "title": "Advertisement of Segment Routing Policies Using BGP - Link State",
+   "date": "2025-10",
+   "group": "Inter-Domain Routing",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8664",
+    "8986",
+    "9256",
+    "9514",
+    "9843"
+   ]
+  },
+  "9862": {
+   "title": "Path Computation Element Communication Protocol (PCEP) Extensions for Segment Routing (SR) Policy Candidate Paths",
+   "date": "2025-10",
+   "group": "Path Computation Element",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [
+    "8231"
+   ],
+   "refs": [
+    "8402",
+    "8664",
+    "9256",
+    "9603"
+   ]
+  },
+  "9871": {
+   "title": "BGP Color-Aware Routing (CAR)",
+   "date": "2025-11",
+   "group": "Inter-Domain Routing",
+   "status": "EXPERIMENTAL",
+   "cat": "Experimental",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8669",
+    "8986",
+    "9252",
+    "9256",
+    "9350"
+   ]
+  },
+  "9889": {
+   "title": "A Realization of Network Slices for 5G Networks Using Current IP/MPLS Technologies",
+   "date": "2025-11",
+   "group": "Traffic Engineering Architecture and Signaling",
+   "status": "INFORMATIONAL",
+   "cat": "Informational",
+   "updates": [],
+   "refs": [
+    "9543"
+   ]
+  },
+  "9933": {
+   "title": "Carrying SR-Algorithm in Path Computation Element Communication Protocol (PCEP)",
+   "date": "2026-07",
+   "group": "Path Computation Element",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [
+    "8664",
+    "9603"
+   ],
+   "refs": [
+    "8402",
+    "8664",
+    "8665",
+    "8667",
+    "9256",
+    "9350",
+    "9603",
+    "9843"
+   ]
+  },
+  "9947": {
+   "title": "Application of the Alternate-Marking Method to the Segment Routing Header",
+   "date": "2026-03",
+   "group": "INDEPENDENT",
+   "status": "EXPERIMENTAL",
+   "cat": "Experimental",
+   "updates": [],
+   "refs": [
+    "8402"
+   ]
+  },
+  "9960": {
+   "title": "Segment Routing Point-to-Multipoint Policy",
+   "date": "2026-04",
+   "group": "Protocols for IP Multicast",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [
+    "9524"
+   ],
+   "refs": [
+    "8402",
+    "9256",
+    "9524"
+   ]
+  },
+  "9994": {
+   "title": "MPLS Network Action (MNA) Sub-Stack Specification Including In-Stack Network Actions and Data",
+   "date": "2026-06",
+   "group": "Multiprotocol Label Switching",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [
+    "9789"
+   ],
+   "refs": [
+    "9789"
+   ]
+  },
+  "10018": {
+   "title": "Multicast and Ethernet VPN with Segment Routing Point-to-Multipoint (P2MP) and Ingress Replication",
+   "date": "2026-08",
+   "group": "BGP Enabled ServiceS",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [
+    "6514",
+    "7988"
+   ],
+   "refs": [
+    "8402",
+    "8660",
+    "8669",
+    "8754",
+    "8986",
+    "9252",
+    "9524",
+    "9819",
+    "9960"
+   ]
+  },
+  "10038": {
+   "title": "Distributing the Segment Routing over IPv6 (SRv6) Locator Using DHCPv6",
+   "date": "2026-08",
+   "group": "Source Packet Routing in Networking",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8665",
+    "8754",
+    "8986",
+    "9350",
+    "9352",
+    "9513",
+    "9800"
+   ]
+  },
+  "10064": {
+   "title": "A YANG Data Model for the RFC 9543 Network Slice Service",
+   "date": "2026-11",
+   "group": "Traffic Engineering Architecture and Signaling",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "9543"
+   ]
+  },
+  "10067": {
+   "title": "Path Computation Element Communication Protocol (PCEP) Extensions for Associated Bidirectional Segment Routing (SR) LSPs",
+   "date": "2026-10",
+   "group": "Path Computation Element",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8664",
+    "9256",
+    "9603"
+   ]
+  },
+  "10068": {
+   "title": "Path Computation Element Communication Protocol (PCEP) extensions for Circuit Style Policies",
+   "date": "2026-11",
+   "group": "Path Computation Element",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [],
+   "refs": [
+    "8402",
+    "8664",
+    "9256"
+   ]
+  },
+  "10094": {
+   "title": "Clarifying Segment Routing over IPv6 (SRv6) Segment Identifier (SID) List Processing",
+   "date": "2026-11",
+   "group": "IPv6 Maintenance",
+   "status": "PROPOSED STANDARD",
+   "cat": "Standards Track",
+   "updates": [
+    "8754"
+   ],
+   "refs": [
+    "8402",
+    "8754"
+   ]
+  }
+ },
+ "drafts": {
+  "addr": {
+   "title": "Addressing Recommendations for SRv6",
+   "date": "2026-11-02",
+   "rev": "01",
+   "queued": false
+  },
+  "ai": {
+   "title": "SRv6 for Deterministic Path Placement in AI Backends",
+   "date": "2026-12-22",
+   "rev": "00",
+   "queued": false
+  },
+  "cs": {
+   "title": "Circuit Style Segment Routing Policy",
+   "date": "2026-03-12",
+   "rev": "17",
+   "queued": true
+  },
+  "dep": {
+   "title": "SRv6 Deployment Options",
+   "date": "2026-11-02",
+   "rev": "04",
+   "queued": false
+  },
+  "egr": {
+   "title": "SRv6 Path Egress Protection",
+   "date": "2026-10-10",
+   "rev": "26",
+   "queued": false
+  },
+  "gsrv6": {
+   "title": "Generalized SRv6 Network Programming for SRv6 Compression",
+   "date": "2023-05-04",
+   "rev": "07",
+   "queued": false
+  },
+  "ins": {
+   "title": "Deployments With Insertion of IPv6 Segment Routing Headers",
+   "date": "2020-11-20",
+   "rev": "10",
+   "queued": false
+  },
+  "iw": {
+   "title": "SRv6 and MPLS interworking",
+   "date": "2026-08-11",
+   "rev": "03",
+   "queued": false
+  },
+  "mup": {
+   "title": "Mobile User Plane Architecture for Distributed Mobility Management",
+   "date": "2026-11-15",
+   "rev": "04",
+   "queued": false
+  },
+  "optic": {
+   "title": "SRv6 for Inter-Layer Network Programming",
+   "date": "2026-10-26",
+   "rev": "04",
+   "queued": false
+  },
+  "psd": {
+   "title": "MPLS Network Action (MNA) Post-Stack Header Specification",
+   "date": "2026-08-06",
+   "rev": "19",
+   "queued": true
+  },
+  "pt": {
+   "title": "Path Tracing in SRv6 networks",
+   "date": "2026-07-06",
+   "rev": "06",
+   "queued": false
+  },
+  "pyang": {
+   "title": "YANG Data Model for Segment Routing Policy",
+   "date": "2026-11-02",
+   "rev": "09",
+   "queued": false
+  },
+  "sec": {
+   "title": "Segment Routing over IPv6 (SRv6) Security Considerations",
+   "date": "2026-11-17",
+   "rev": "20",
+   "queued": true
+  },
+  "srm6": {
+   "title": "Segment Routing Mapped To IPv6 (SRm6)",
+   "date": "2021-09-27",
+   "rev": "04",
+   "queued": false
+  },
+  "stamp": {
+   "title": "Performance Measurement Using Simple Two-Way Active Measurement Protocol (STAMP) for Segment Routing over the IPv6 (SRv6) Data Plane",
+   "date": "2026-12-18",
+   "rev": "14",
+   "queued": false
+  },
+  "usid": {
+   "title": "Network Programming extension: SRv6 uSID instruction",
+   "date": "2023-12-13",
+   "rev": "16",
+   "queued": false
+  },
+  "yang": {
+   "title": "YANG Data Model for SRv6 Base",
+   "date": "2026-12-18",
+   "rev": "03",
+   "queued": false
+  }
+ }
+}
