@@ -1,0 +1,167 @@
+/* --------------------------------------------------------------------------
+ * Segment Routing Atlas — Archival Paper & Optical Ink Design Tokens
+ * Zero neon glows, zero purple-on-dark, zero grid backgrounds.
+ * -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* Archival Paper surfaces */
+  --surface-paper: #F5F3EE;
+  --surface-elevated: #FDFCF9;
+  --surface-muted: #EBE7DE;
+  --surface-chip: #E4DFD4;
+  --surface-glass: rgba(253, 252, 249, 0.88);
+
+  /* Ink hierarchy */
+  --ink-primary: #15181E;
+  --ink-secondary: #4D5360;
+  --ink-tertiary: #6C727E;
+  --ink-inverse: #F4F1EA;
+
+  /* Hairlines & tactile depth */
+  --border-hairline: rgba(21, 24, 30, 0.11);
+  --border-strong: rgba(21, 24, 30, 0.24);
+  --shadow-card: 0 1px 2px rgba(21, 24, 30, 0.05), 0 8px 24px -12px rgba(21, 24, 30, 0.10);
+  --shadow-dock: 0 10px 30px -10px rgba(21, 24, 30, 0.18), 0 1px 3px rgba(21, 24, 30, 0.08);
+  --shadow-focus: 0 0 0 2px var(--surface-paper), 0 0 0 4px #1B5E9E;
+
+  /* Selective Silicon / Oscilloscope dark surface */
+  --silicon-bg: #14171C;
+  --silicon-panel: #1C2129;
+  --silicon-border: rgba(242, 239, 233, 0.14);
+  --silicon-ink: #F2EFE9;
+  --silicon-muted: #9BA2AE;
+  --silicon-trace: rgba(242, 239, 233, 0.18);
+
+  /* Semantic Protocol Inks */
+  --proto-ip: #3B4252;
+  --proto-ip-soft: rgba(59, 66, 82, 0.10);
+  --proto-mpls-legacy: #B46218;
+  --proto-mpls-legacy-soft: rgba(180, 98, 24, 0.12);
+  --proto-srmpls: #1B5E9E;
+  --proto-srmpls-soft: rgba(27, 94, 158, 0.11);
+  --proto-srv6: #0E7668;
+  --proto-srv6-soft: rgba(14, 118, 104, 0.11);
+  --proto-usid: #C93B22;
+  --proto-usid-soft: rgba(201, 59, 34, 0.11);
+  --proto-split: #8C2342;
+  --proto-split-soft: rgba(140, 35, 66, 0.11);
+
+  /* Optical DWDM C-Band spectral inks */
+  --lambda-1: #0B7A75;
+  --lambda-2: #1D63B8;
+  --lambda-3: #C66A12;
+  --lambda-4: #B92E34;
+
+  /* Status tokens */
+  --status-rfc: #0E7668;
+  --status-rfc-bg: rgba(14, 118, 104, 0.11);
+  --status-draft: #B46218;
+  --status-draft-bg: rgba(180, 98, 24, 0.12);
+  --status-stopped: #8C2342;
+  --status-stopped-bg: rgba(140, 35, 66, 0.12);
+
+  /* Typography */
+  --font-display: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid type scale (max <= 2.5 * min for WCAG 1.4.4 zoom) */
+  --text-xs: clamp(0.6875rem, 0.65rem + 0.18vw, 0.78rem);
+  --text-sm: clamp(0.78rem, 0.74rem + 0.2vw, 0.88rem);
+  --text-base: clamp(0.875rem, 0.84rem + 0.2vw, 1rem);
+  --text-lg: clamp(1rem, 0.92rem + 0.4vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.05rem + 0.9vw, 1.9rem);
+  --text-2xl: clamp(1.5rem, 1.15rem + 1.5vw, 2.65rem);
+
+  /* Spacing & radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Target sizes (WCAG 2.5.8 & 2.5.5) */
+  --target-size: 32px;
+
+  /* Chrome heights */
+  --topbar-h: 52px;
+  --dock-h: 56px;
+
+  /* Physics-based easing (linear() with cubic-bezier fallback) */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --paper-grain-opacity: 0.028;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(
+      0, 0.012 1%, 0.048 2.2%, 0.185 4.8%, 0.684 13%, 0.865 18%,
+      0.971 23%, 1.028 29%, 1.044 35%, 1.036 42%, 1.018 51%,
+      1.005 62%, 0.999 76%, 1
+    );
+    --ease-snappy: linear(
+      0, 0.05 3%, 0.24 9%, 0.62 20%, 0.88 33%, 0.98 48%, 1.01 66%, 1
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+/* Blueprint Slate secondary theme — matte dark drafting paper, zero neon/purple */
+[data-theme="blueprint"] {
+  color-scheme: dark;
+
+  --surface-paper: #12151B;
+  --surface-elevated: #1A1F28;
+  --surface-muted: #222833;
+  --surface-chip: #29303E;
+  --surface-glass: rgba(24, 29, 38, 0.88);
+
+  --ink-primary: #EDEAE2;
+  --ink-secondary: #B1B7C2;
+  --ink-tertiary: #848C9A;
+  --ink-inverse: #14171C;
+
+  --border-hairline: rgba(237, 234, 226, 0.11);
+  --border-strong: rgba(237, 234, 226, 0.24);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35), 0 10px 28px -10px rgba(0, 0, 0, 0.48);
+  --shadow-dock: 0 14px 36px -8px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(237, 234, 226, 0.08);
+  --shadow-focus: 0 0 0 2px var(--surface-paper), 0 0 0 4px #5DA0DA;
+
+  --silicon-bg: #0C0F14;
+  --silicon-panel: #141922;
+  --silicon-border: rgba(237, 234, 226, 0.14);
+  --silicon-ink: #F2EFE9;
+  --silicon-muted: #939AA7;
+  --silicon-trace: rgba(237, 234, 226, 0.16);
+
+  /* Calibrated desaturated blueprint inks for dark slate */
+  --proto-ip: #A6B1C2;
+  --proto-ip-soft: rgba(166, 177, 194, 0.15);
+  --proto-mpls-legacy: #E09145;
+  --proto-mpls-legacy-soft: rgba(224, 145, 69, 0.16);
+  --proto-srmpls: #5CA2DE;
+  --proto-srmpls-soft: rgba(92, 162, 222, 0.16);
+  --proto-srv6: #42BAAB;
+  --proto-srv6-soft: rgba(66, 186, 171, 0.15);
+  --proto-usid: #E86A50;
+  --proto-usid-soft: rgba(232, 106, 80, 0.16);
+  --proto-split: #D66280;
+  --proto-split-soft: rgba(214, 98, 128, 0.16);
+
+  --status-rfc: #42BAAB;
+  --status-rfc-bg: rgba(66, 186, 171, 0.15);
+  --status-draft: #E09145;
+  --status-draft-bg: rgba(224, 145, 69, 0.16);
+  --status-stopped: #D66280;
+  --status-stopped-bg: rgba(214, 98, 128, 0.16);
+
+  --paper-grain-opacity: 0.04;
+}
