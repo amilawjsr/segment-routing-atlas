@@ -1,141 +1,186 @@
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { INDUSTRY_SPLITS } from '../data/splits';
 import { IconIndustrySplit } from '../components/icons/TelcoIcons';
 
-export const IndustrySplitsRealm: React.FC = () => {
+interface IndustrySplitsRealmProps {
+  isPaused: boolean;
+}
+
+export const IndustrySplitsRealm: React.FC<IndustrySplitsRealmProps> = ({ isPaused }) => {
   const [splitIdx, setSplitIdx] = useState(0);
   const split = INDUSTRY_SPLITS[splitIdx];
 
-  return (
-    <div className="realm-scroll">
-      <div className="realm-head">
-        <div>
-          <div className="realm-head__kicker">05 · IETF &amp; Vendor Perspectives</div>
-          <h1 className="realm-head__title">Industry Fault Lines</h1>
-          <div className="realm-head__sub">{split.verdict2026}</div>
+  const renderVisualDiagram = (side: 'left' | 'right') => {
+    const isLeft = side === 'left';
+    const data = isLeft ? split.left : split.right;
+
+    if (split.id === 'usid-vs-gsrv6') {
+      return isLeft ? (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
+          <span className="tag" style={{ background: '#C93B22', color: '#FFFFFF' }}>5f00:0000</span>
+          <motion.span
+            animate={isPaused ? undefined : { x: [0, -3, 0] }}
+            transition={{ repeat: Infinity, duration: 1.8 }}
+            className="tag"
+            style={{ background: '#F07358', color: '#14171E' }}
+          >
+            0201
+          </motion.span>
+          <span className="tag" style={{ background: '#2A313E', color: '#F4F1EB' }}>0202</span>
+          <span className="tag" style={{ background: '#2A313E', color: '#F4F1EB' }}>0203</span>
+          <span className="mono" style={{ marginLeft: 'auto', fontSize: '0.85rem', color: '#4BC6B6', fontWeight: 700 }}>
+            0B SRH
+          </span>
         </div>
+      ) : (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
+          <span className="tag" style={{ background: '#8C2342', color: '#FFFFFF' }}>IPv6 DA</span>
+          <span className="tag" style={{ background: '#2A313E', color: '#F4F1EB', border: '1px dashed #DF6C8B' }}>SRH + SI</span>
+          <span className="tag" style={{ background: '#2A313E', color: '#F4F1EB' }}>32b × 4</span>
+          <span className="mono" style={{ marginLeft: 'auto', fontSize: '0.85rem', color: '#DF6C8B', fontWeight: 700 }}>
+            +32B SRH
+          </span>
+        </div>
+      );
+    }
 
-        <span className={`tag tag--${split.statusKind}`}>{split.statusTag}</span>
+    if (split.id === '6man-crh') {
+      return isLeft ? (
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <span className="tag" style={{ background: '#0E7668', color: '#FFFFFF' }}>H.Encaps Outer IPv6</span>
+          <span className="mono" style={{ fontSize: '0.85rem', color: '#4BC6B6', fontWeight: 700 }}>RFC 8200 SAFE ✓</span>
+        </div>
+      ) : (
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <span className="tag" style={{ background: '#8C2342', color: '#FFFFFF' }}>H.Insert / CRH</span>
+          <span className="mono" style={{ fontSize: '0.85rem', color: '#DF6C8B', fontWeight: 700 }}>STOPPED / EXPIRED</span>
+        </div>
+      );
+    }
+
+    if (split.id === 'slice-vs-vtn') {
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+          <motion.div
+            style={{ height: 10, borderRadius: 99, background: data.accent, opacity: 0.9 }}
+            animate={isPaused ? undefined : isLeft ? { scaleX: [0.85, 1, 0.85] } : { opacity: [0.7, 1, 0.7] }}
+            transition={{ repeat: Infinity, duration: 2 }}
+          />
+          <span className="mono" style={{ fontSize: '0.82rem', color: '#F4F1EB' }}>
+            {isLeft ? 'Logical IGP Topology · Shared Links' : 'Dedicated FlexE / Queue Hard Pipe'}
+          </span>
+        </div>
+      );
+    }
+
+    return (
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
+        <span className="tag" style={{ background: data.accent, color: '#FFFFFF' }}>
+          {isLeft ? 'IPv6 Native End-to-End' : 'MPLS 4B Sub-Stack'}
+        </span>
+        <span className="mono" style={{ fontSize: '0.84rem', color: '#F4F1EB', fontWeight: 600 }}>
+          {isLeft ? 'uSID + Apps' : 'RFC 9994 MNA'}
+        </span>
       </div>
+    );
+  };
 
-      {/* Arena Switcher */}
-      <div className="seg-group" role="group" aria-label="Select industry split" style={{ alignSelf: 'flex-start' }}>
+  return (
+    <div className="story-stage">
+      <section className="chapter-hero" style={{ '--chapter-accent': '#8C2342' } as React.CSSProperties}>
+        <div className="chapter-kicker">05 · Vendor &amp; IETF Perspectives</div>
+        <h1 className="chapter-title">Where the industry disagreed.</h1>
+        <p className="chapter-lead">
+          Four major architectural debates shaped Segment Routing between Cisco, Huawei, Juniper, and the IETF — see both sides and the 2026 outcome.
+        </p>
+      </section>
+
+      {/* Big 4-Arena Selector */}
+      <div className="choice-grid choice-grid--4">
         {INDUSTRY_SPLITS.map((s, i) => (
           <button
             key={s.id}
             type="button"
-            className="seg-btn"
+            className="choice-btn"
             aria-pressed={splitIdx === i}
+            style={{ '--btn-accent': '#8C2342' } as React.CSSProperties}
             onClick={() => setSplitIdx(i)}
           >
-            {s.shortLabel}
+            <span className="choice-btn__title">{s.shortLabel}</span>
+            <span className="choice-btn__sub">{s.statusTag}</span>
           </button>
         ))}
       </div>
 
-      {/* Visual Split Arena */}
-      <div className="split-grid split-grid--2">
-        {[split.left, split.right].map((side) => (
-          <div
-            key={side.tech}
-            className="plate"
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.75rem',
-              borderColor: `color-mix(in srgb, ${side.accent} 40%, var(--border-hairline))`,
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
-              <span className="mono" style={{ fontSize: '0.68rem', color: side.accent, fontWeight: 600 }}>
-                {side.camp}
-              </span>
-              <span className="ink-dot" style={{ background: side.accent }} />
-            </div>
-
-            <div>
-              <h2 style={{ fontSize: 'var(--text-lg)' }}>{side.tech}</h2>
-              <div
-                className="mono"
-                style={{
-                  marginTop: '0.35rem',
-                  fontSize: '0.74rem',
-                  padding: '0.4rem 0.6rem',
-                  borderRadius: 8,
-                  background: `color-mix(in srgb, ${side.accent} 10%, var(--surface-paper))`,
-                  color: side.accent,
-                  border: `1px solid color-mix(in srgb, ${side.accent} 25%, transparent)`,
-                }}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={split.id}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.22 }}
+          style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}
+        >
+          <div className="split-2">
+            {([
+              { key: 'left' as const, data: split.left },
+              { key: 'right' as const, data: split.right },
+            ]).map(({ key, data }) => (
+              <section
+                key={data.tech}
+                className="plate"
+                style={{ borderColor: `color-mix(in srgb, ${data.accent} 42%, var(--border-hairline))` }}
               >
-                {side.mechanic}
-              </div>
-            </div>
-
-            {/* Side-by-side miniature schematic packet bars */}
-            <div
-              className="plate plate--silicon plate--tight"
-              style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', overflow: 'hidden' }}
-            >
-              {split.id === 'usid-vs-gsrv6' && side === split.left && (
-                <>
-                  <span style={{ padding: '0.28rem 0.45rem', background: '#C93B22', borderRadius: 4, fontSize: '0.62rem', fontFamily: 'var(--font-mono)' }}>5f00:0000</span>
-                  <span style={{ padding: '0.28rem 0.4rem', background: '#E86A50', borderRadius: 4, fontSize: '0.62rem', fontFamily: 'var(--font-mono)' }}>0201</span>
-                  <span style={{ padding: '0.28rem 0.4rem', background: '#2A303C', borderRadius: 4, fontSize: '0.62rem', fontFamily: 'var(--font-mono)' }}>0202</span>
-                  <span style={{ padding: '0.28rem 0.4rem', background: '#2A303C', borderRadius: 4, fontSize: '0.62rem', fontFamily: 'var(--font-mono)' }}>0203</span>
-                  <span style={{ marginLeft: 'auto', fontSize: '0.6rem', fontFamily: 'var(--font-mono)', color: '#42BAAB' }}>0B SRH</span>
-                </>
-              )}
-              {split.id === 'usid-vs-gsrv6' && side === split.right && (
-                <>
-                  <span style={{ padding: '0.28rem 0.45rem', background: '#8C2342', borderRadius: 4, fontSize: '0.62rem', fontFamily: 'var(--font-mono)' }}>IPv6 DA</span>
-                  <span style={{ padding: '0.28rem 0.45rem', background: '#2A303C', border: '1px dashed #D66280', borderRadius: 4, fontSize: '0.62rem', fontFamily: 'var(--font-mono)' }}>SRH + SI</span>
-                  <span style={{ padding: '0.28rem 0.4rem', background: '#2A303C', borderRadius: 4, fontSize: '0.62rem', fontFamily: 'var(--font-mono)' }}>32b×4</span>
-                  <span style={{ marginLeft: 'auto', fontSize: '0.6rem', fontFamily: 'var(--font-mono)', color: '#D66280' }}>+32B</span>
-                </>
-              )}
-              {split.id !== 'usid-vs-gsrv6' && (
-                <div className="mono" style={{ fontSize: '0.68rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', inlineSize: '100%' }}>
-                  <span>{side.tech.split(' ')[0]}</span>
-                  <span style={{ color: '#9BA2AE' }}>→</span>
-                  <span style={{ color: side.accent }}>{side.stats[0].v}</span>
-                </div>
-              )}
-            </div>
-
-            <div className="metric-row" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-              {side.stats.map((st) => (
-                <div key={st.k} className="metric-chip">
-                  <span className="metric-chip__label">{st.k}</span>
-                  <span className="metric-chip__value" style={{ fontSize: '0.76rem' }}>{st.v}</span>
-                </div>
-              ))}
-            </div>
-
-            <div>
-              <div className="mono" style={{ fontSize: '0.62rem', color: 'var(--ink-tertiary)', marginBottom: '0.35rem', textTransform: 'uppercase' }}>
-                Ecosystem Alignment
-              </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
-                {side.players.map((pl) => (
-                  <span key={pl} className="vendor-chip">
-                    <span className="vendor-dot" style={{ background: side.accent }} />
-                    {pl}
+                <div className="plate-head">
+                  <span className="mono" style={{ fontSize: 'var(--text-mono-sm)', fontWeight: 700, color: data.accent }}>
+                    {data.camp}
                   </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+                  <span className="ink-dot" style={{ background: data.accent }} />
+                </div>
 
-      {/* 2026 Synthesis Bar */}
-      <div className="plate plate--silicon plate--tight" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-          <IconIndustrySplit size={18} />
-          <span className="mono" style={{ fontSize: '0.74rem' }}>2026 Outcome · {split.verdict2026}</span>
-        </div>
-        <span className={`tag tag--${split.statusKind}`}>{split.statusTag}</span>
-      </div>
+                <div>
+                  <h2 style={{ fontSize: 'var(--text-xl)' }}>{data.tech}</h2>
+                  <p style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-secondary)', marginTop: '0.25rem' }}>
+                    {data.mechanic}
+                  </p>
+                </div>
+
+                {/* Animated Mini Packet / Mechanic Plate */}
+                <div className="plate plate--silicon" style={{ padding: '0.9rem 1rem' }}>
+                  {renderVisualDiagram(key)}
+                </div>
+
+                <div className="kpi-grid kpi-grid--3">
+                  {data.stats.map((st) => (
+                    <div key={st.k} className="kpi-card">
+                      <span className="kpi-card__label">{st.k}</span>
+                      <span className="kpi-card__value" style={{ fontSize: 'var(--text-base)' }}>{st.v}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                  {data.players.map((pl) => (
+                    <span key={pl} className="vendor-pill">
+                      <span className="ink-dot" style={{ background: data.accent, inlineSize: 8, blockSize: 8 }} />
+                      {pl}
+                    </span>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+
+          <div className="callout-bar">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+              <IconIndustrySplit size={22} />
+              <span><strong>2026 Outcome:</strong> {split.verdict2026}</span>
+            </div>
+            <span className={`tag tag--${split.statusKind}`}>{split.statusTag}</span>
+          </div>
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 };

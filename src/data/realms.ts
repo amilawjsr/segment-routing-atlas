@@ -1,185 +1,97 @@
 export type RealmId =
-  | 'atlas'
-  | 'first-principles'
-  | 'packet-lab'
-  | 'asic-die'
+  | 'start'
+  | 'evolution'
+  | 'packets'
+  | 'silicon'
+  | 'splits'
   | 'standards'
-  | 'industry-splits'
   | 'mobile-5g'
   | 'optical-dc';
-
-export type ProtocolLens = 'legacy' | 'sr-mpls' | 'srv6' | 'usid';
 
 export interface RealmMeta {
   id: RealmId;
   index: string;
   shortTitle: string;
   title: string;
-  formula: string;
+  plainSummary: string;
   accent: string;
-  x: number;
-  y: number;
-  hub?: boolean;
   tags: string[];
 }
 
-export interface RealmEdge {
-  from: RealmId;
-  to: RealmId;
-  label: string;
-  colorKey: 'ip' | 'mpls' | 'srmpls' | 'srv6' | 'usid' | 'split' | 'optical';
-}
-
-export const WORLD_WIDTH = 1600;
-export const WORLD_HEIGHT = 1040;
-
 export const REALMS: RealmMeta[] = [
   {
-    id: 'atlas',
-    index: '00',
-    shortTitle: 'Atlas',
-    title: 'Spatial Atlas',
-    formula: 'IP → MPLS → SR-MPLS → SRv6 → uSID',
+    id: 'start',
+    index: '01',
+    shortTitle: 'Start',
+    title: 'What Is Segment Routing?',
+    plainSummary: 'The boarding-pass idea and how the whole telco stack connects.',
     accent: '#C93B22',
-    x: 800,
-    y: 520,
-    hub: true,
-    tags: ['8 Realms', '2026 IETF'],
+    tags: ['First Principles', 'Big Picture'],
   },
   {
-    id: 'first-principles',
-    index: '01',
-    shortTitle: 'Origins',
-    title: 'First Principles',
-    formula: 'O(N²) State → 0 Core State · TI-LFA <50ms',
+    id: 'evolution',
+    index: '02',
+    shortTitle: 'IP to SR',
+    title: 'From IP & MPLS to SR',
+    plainSummary: 'Why legacy tunnels hit a scaling wall and how TI-LFA heals cuts in <50ms.',
     accent: '#B46218',
-    x: 360,
-    y: 250,
     tags: ['RFC 8402', 'RFC 9855'],
   },
   {
-    id: 'packet-lab',
-    index: '02',
+    id: 'packets',
+    index: '03',
     shortTitle: 'Packets',
-    title: 'Packet & Control',
-    formula: '20b Label · 128b SID · SHIFT << 16',
+    title: 'How Packets Travel',
+    plainSummary: 'Watch SR-MPLS labels, SRv6 lists, and uSID shift hop by hop.',
     accent: '#1B5E9E',
-    x: 800,
-    y: 170,
     tags: ['RFC 8660', 'RFC 9800'],
   },
   {
-    id: 'asic-die',
-    index: '03',
-    shortTitle: 'Silicon',
-    title: 'Router ASIC Die',
-    formula: 'SerDes → Parser → LPM → Shift ALU → ZR+',
+    id: 'silicon',
+    index: '04',
+    shortTitle: 'Chip',
+    title: 'Inside the Router & Chip',
+    plainSummary: 'Zoom from chassis rack to line card to the ASIC forwarding pipeline.',
     accent: '#C93B22',
-    x: 1245,
-    y: 250,
     tags: ['Silicon One', 'Jericho3'],
   },
   {
-    id: 'standards',
-    index: '04',
-    shortTitle: 'IETF',
-    title: 'Standards Map',
-    formula: '2014–2026 · RFCs · Drafts · Stopped',
-    accent: '#0E7668',
-    x: 280,
-    y: 620,
-    tags: ['23+ SRv6 RFCs', '65 Drafts'],
-  },
-  {
-    id: 'industry-splits',
+    id: 'splits',
     index: '05',
     shortTitle: 'Splits',
-    title: 'Industry Fault Lines',
-    formula: 'uSID vs G-SRv6 · CRH · Flex-Algo vs VTN · MNA',
+    title: 'The Industry Splits',
+    plainSummary: 'Where Cisco, Huawei, Juniper, and IETF 6man disagreed — and what won.',
     accent: '#8C2342',
-    x: 615,
-    y: 845,
-    tags: ['Cisco · Huawei', 'Juniper · 6man'],
+    tags: ['uSID vs G-SRv6', 'MPLS MNA'],
+  },
+  {
+    id: 'standards',
+    index: '06',
+    shortTitle: 'IETF',
+    title: 'IETF Standards Atlas',
+    plainSummary: 'Every key RFC, live 2026 draft, and stopped proposal linked together.',
+    accent: '#0E7668',
+    tags: ['2018–2026', '41 Specs'],
   },
   {
     id: 'mobile-5g',
-    index: '06',
+    index: '07',
     shortTitle: '5G MUP',
-    title: '5G & Slicing',
-    formula: 'UE → gNB → UPF · Stateless TEID+QFI',
+    title: '5G Mobile & Slicing',
+    plainSummary: 'Removing bulky 5G tunnels and carving one fiber into guaranteed slices.',
     accent: '#0E7668',
-    x: 1000,
-    y: 845,
     tags: ['RFC 9433', 'RFC 9889'],
   },
   {
     id: 'optical-dc',
-    index: '07',
-    shortTitle: 'Optical/DC',
-    title: 'IPoDWDM & AI Clos',
-    formula: '400G/800G ZR+ · λ Inter-Layer · GPU Fabric',
+    index: '08',
+    shortTitle: 'Optical/AI',
+    title: 'Optical Fiber & AI Fabrics',
+    plainSummary: 'Coherent 800G ZR+ lasers inside routers and AI GPU Clos fabrics.',
     accent: '#0B7A75',
-    x: 1320,
-    y: 620,
-    tags: ['Coherent ZR+', 'SONiC uSID'],
+    tags: ['IPoDWDM', 'SONiC uSID'],
   },
 ];
-
-export const REALM_EDGES: RealmEdge[] = [
-  { from: 'first-principles', to: 'packet-lab', label: 'Source Stack', colorKey: 'mpls' },
-  { from: 'packet-lab', to: 'asic-die', label: 'Line-Rate Ops', colorKey: 'usid' },
-  { from: 'first-principles', to: 'atlas', label: 'Architecture', colorKey: 'srmpls' },
-  { from: 'packet-lab', to: 'atlas', label: 'Encapsulation', colorKey: 'srmpls' },
-  { from: 'asic-die', to: 'atlas', label: 'NPU Pipeline', colorKey: 'usid' },
-  { from: 'standards', to: 'atlas', label: 'IETF Track', colorKey: 'srv6' },
-  { from: 'industry-splits', to: 'atlas', label: 'Divergence', colorKey: 'split' },
-  { from: 'mobile-5g', to: 'atlas', label: 'Mobile Core', colorKey: 'srv6' },
-  { from: 'optical-dc', to: 'atlas', label: 'Photonic Base', colorKey: 'optical' },
-  { from: 'first-principles', to: 'standards', label: 'RFC 8402', colorKey: 'ip' },
-  { from: 'standards', to: 'industry-splits', label: '6MAN / SPRING', colorKey: 'split' },
-  { from: 'industry-splits', to: 'mobile-5g', label: 'NRP / Flex-Algo', colorKey: 'srv6' },
-  { from: 'mobile-5g', to: 'optical-dc', label: 'MEC → DCI', colorKey: 'optical' },
-  { from: 'asic-die', to: 'optical-dc', label: 'ZR+ Optics', colorKey: 'optical' },
-];
-
-export const LENS_INFO: Record<ProtocolLens, { label: string; short: string; color: string; headerBytes: string; srhBytes: string; coreState: string; lookupBits: string }> = {
-  legacy: {
-    label: 'Legacy MPLS',
-    short: 'LDP/RSVP',
-    color: '#B46218',
-    headerBytes: '4B/hop',
-    srhBytes: 'N/A',
-    coreState: 'O(N²)',
-    lookupBits: '20b LFIB',
-  },
-  'sr-mpls': {
-    label: 'SR-MPLS',
-    short: 'SR-MPLS',
-    color: '#1B5E9E',
-    headerBytes: '4B/hop',
-    srhBytes: '0B',
-    coreState: '0 Flows',
-    lookupBits: '20b ILM',
-  },
-  srv6: {
-    label: 'SRv6 Classic',
-    short: 'SRv6',
-    color: '#0E7668',
-    headerBytes: '16B/hop',
-    srhBytes: '8+16N',
-    coreState: '0 Flows',
-    lookupBits: '128b LPM',
-  },
-  usid: {
-    label: 'SRv6 uSID',
-    short: 'uSID',
-    color: '#C93B22',
-    headerBytes: '2B/hop',
-    srhBytes: '0B (≤6)',
-    coreState: '0 Flows',
-    lookupBits: '48b LPM',
-  },
-};
 
 export function getRealm(id: RealmId): RealmMeta {
   return REALMS.find((r) => r.id === id) ?? REALMS[0];

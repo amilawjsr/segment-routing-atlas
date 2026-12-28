@@ -1,27 +1,36 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { getRealm, REALMS, type ProtocolLens, type RealmId } from './data/realms';
+import { AnimatePresence, motion } from 'motion/react';
+import { getRealm, REALMS, type RealmId } from './data/realms';
 import { TopRail } from './components/chrome/TopRail';
 import { BottomDock } from './components/chrome/BottomDock';
 import { AtlasMapModal } from './components/chrome/AtlasMapModal';
-import { MasterAtlasRealm } from './realms/MasterAtlasRealm';
+import { StartBigPictureRealm } from './realms/StartBigPictureRealm';
 import { FirstPrinciplesRealm } from './realms/FirstPrinciplesRealm';
 import { PacketAnatomyRealm } from './realms/PacketAnatomyRealm';
 import { AsicPipelineRealm } from './realms/AsicPipelineRealm';
-import { StandardsConstellationRealm } from './realms/StandardsConstellationRealm';
 import { IndustrySplitsRealm } from './realms/IndustrySplitsRealm';
+import { StandardsConstellationRealm } from './realms/StandardsConstellationRealm';
 import { MobileCoreRealm } from './realms/MobileCoreRealm';
 import { OpticalDcRealm } from './realms/OpticalDcRealm';
+
+const LEGACY_MAP: Record<string, RealmId> = {
+  atlas: 'start',
+  'first-principles': 'evolution',
+  'packet-lab': 'packets',
+  'asic-die': 'silicon',
+  'industry-splits': 'splits',
+};
 
 const VALID_IDS = new Set<RealmId>(REALMS.map((r) => r.id));
 
 function parseHashRealm(): RealmId {
-  const raw = window.location.hash.replace(/^#\/?/, '').trim() as RealmId;
-  return VALID_IDS.has(raw) ? raw : 'atlas';
+  const raw = window.location.hash.replace(/^#\/?/, '').trim();
+  if (raw in LEGACY_MAP) return LEGACY_MAP[raw];
+  return VALID_IDS.has(raw as RealmId) ? (raw as RealmId) : 'start';
 }
 
 export const App: React.FC = () => {
   const [activeRealm, setActiveRealm] = useState<RealmId>(() => parseHashRealm());
-  const [lens, setLens] = useState<ProtocolLens>('usid');
   const [isPaused, setIsPaused] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
   const [theme, setTheme] = useState<'paper' | 'blueprint'>(() => {
@@ -35,18 +44,17 @@ export const App: React.FC = () => {
   });
   const [visited, setVisited] = useState<RealmId[]>(() => {
     try {
-      const raw = window.localStorage.getItem('sr-atlas-visited');
+      const raw = window.localStorage.getItem('sr-atlas-visited-v2');
       if (raw) {
         const parsed = JSON.parse(raw) as RealmId[];
-        if (Array.isArray(parsed)) return Array.from(new Set(['atlas', ...parsed]));
+        if (Array.isArray(parsed)) return Array.from(new Set(['start', ...parsed]));
       }
     } catch {
       // ignore
     }
-    return ['atlas'];
+    return ['start'];
   });
 
-  // Sync theme to document root
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
@@ -56,18 +64,17 @@ export const App: React.FC = () => {
     }
   }, [theme]);
 
-  // Update title & visited list
   useEffect(() => {
     const realm = getRealm(activeRealm);
     document.title =
-      activeRealm === 'atlas'
-        ? 'Segment Routing Atlas — Visual Map of IP/MPLS, SRv6 & Silicon'
+      activeRealm === 'start'
+        ? 'Segment Routing Atlas — Visual Guide from First Principles to Silicon'
         : `${realm.title} | Segment Routing Atlas`;
     setVisited((prev) => {
       if (prev.includes(activeRealm)) return prev;
       const next = [...prev, activeRealm];
       try {
-        window.localStorage.setItem('sr-atlas-visited', JSON.stringify(next));
+        window.localStorage.setItem('sr-atlas-visited-v2', JSON.stringify(next));
       } catch {
         // ignore
       }
@@ -76,33 +83,19 @@ export const App: React.FC = () => {
   }, [activeRealm]);
 
   const navigate = useCallback((id: RealmId) => {
-    const commit = () => {
-      setActiveRealm(id);
-      if (window.location.hash !== `#/${id}`) {
-        window.location.hash = `#/${id}`;
-      }
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    };
-
-    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const docWithVT = document as Document & {
-      startViewTransition?: (cb: () => void) => unknown;
-    };
-    if (!prefersReduced && typeof docWithVT.startViewTransition === 'function') {
-      docWithVT.startViewTransition(commit);
-    } else {
-      commit();
+    setActiveRealm(id);
+    if (window.location.hash !== `#/${id}`) {
+      window.location.hash = `#/${id}`;
     }
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  // Browser back/forward hash sync
   useEffect(() => {
     const onHash = () => setActiveRealm(parseHashRealm());
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  // Keyboard shortcuts: M = map, Space = play/pause, ←/→ = prev/next realm, Esc = close map / return atlas
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -112,30 +105,25 @@ export const App: React.FC = () => {
       if (e.key === 'm' || e.key === 'M') {
         e.preventDefault();
         setMapOpen((o) => !o);
-      } else if (e.key === 'Escape' && !mapOpen && activeRealm !== 'atlas') {
-        navigate('atlas');
       } else if (e.key === ' ' && target?.tagName !== 'BUTTON' && target?.tagName !== 'A') {
         e.preventDefault();
         setIsPaused((p) => !p);
       } else if (e.key === 'ArrowRight' && !mapOpen) {
         const idx = REALMS.findIndex((r) => r.id === activeRealm);
-        navigate(REALMS[(idx + 1) % REALMS.length].id);
+        if (idx < REALMS.length - 1) navigate(REALMS[idx + 1].id);
       } else if (e.key === 'ArrowLeft' && !mapOpen) {
         const idx = REALMS.findIndex((r) => r.id === activeRealm);
-        navigate(REALMS[(idx - 1 + REALMS.length) % REALMS.length].id);
+        if (idx > 0) navigate(REALMS[idx - 1].id);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [activeRealm, mapOpen, navigate]);
 
-  const isSpatial = activeRealm === 'atlas' || activeRealm === 'standards';
-
   return (
-    <div className={`app-shell ${isSpatial ? 'app-shell--spatial' : ''}`}>
+    <div className="app-shell">
       <TopRail
         activeRealm={activeRealm}
-        onNavigate={navigate}
         onOpenMap={() => setMapOpen(true)}
         isPaused={isPaused}
         onTogglePause={() => setIsPaused((p) => !p)}
@@ -143,29 +131,34 @@ export const App: React.FC = () => {
         onToggleTheme={() => setTheme((t) => (t === 'paper' ? 'blueprint' : 'paper'))}
       />
 
-      <main className={`workspace ${isSpatial ? 'workspace--spatial' : ''}`}>
-        {activeRealm === 'atlas' && (
-          <MasterAtlasRealm
-            lens={lens}
-            onChangeLens={setLens}
-            onNavigate={navigate}
-            isPaused={isPaused}
-            theme={theme}
-            visited={visited}
-          />
-        )}
-        {activeRealm === 'first-principles' && (
-          <FirstPrinciplesRealm isPaused={isPaused} theme={theme} />
-        )}
-        {activeRealm === 'packet-lab' && <PacketAnatomyRealm isPaused={isPaused} />}
-        {activeRealm === 'asic-die' && <AsicPipelineRealm isPaused={isPaused} />}
-        {activeRealm === 'standards' && <StandardsConstellationRealm theme={theme} />}
-        {activeRealm === 'industry-splits' && <IndustrySplitsRealm />}
-        {activeRealm === 'mobile-5g' && <MobileCoreRealm isPaused={isPaused} theme={theme} />}
-        {activeRealm === 'optical-dc' && <OpticalDcRealm isPaused={isPaused} theme={theme} />}
+      <main>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeRealm}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {activeRealm === 'start' && (
+              <StartBigPictureRealm isPaused={isPaused} onNavigate={navigate} />
+            )}
+            {activeRealm === 'evolution' && <FirstPrinciplesRealm isPaused={isPaused} />}
+            {activeRealm === 'packets' && <PacketAnatomyRealm isPaused={isPaused} />}
+            {activeRealm === 'silicon' && <AsicPipelineRealm isPaused={isPaused} />}
+            {activeRealm === 'splits' && <IndustrySplitsRealm isPaused={isPaused} />}
+            {activeRealm === 'standards' && <StandardsConstellationRealm />}
+            {activeRealm === 'mobile-5g' && <MobileCoreRealm isPaused={isPaused} />}
+            {activeRealm === 'optical-dc' && <OpticalDcRealm isPaused={isPaused} />}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
-      <BottomDock activeRealm={activeRealm} onNavigate={navigate} />
+      <BottomDock
+        activeRealm={activeRealm}
+        onNavigate={navigate}
+        onOpenMap={() => setMapOpen(true)}
+      />
 
       <AtlasMapModal
         open={mapOpen}

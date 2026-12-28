@@ -30,7 +30,7 @@ export const STANDARDS: StandardNode[] = [
   { id: 'd-crh', code: 'CRH-16/32', name: 'Compact Rtg Hdr', year: 2023, wg: '6MAN', status: 'stopped', x: 750, y: 700, role: 'Halted · Non-Adopted', links: ['rfc9800'] },
 
   // 2020-2021 SRv6 Foundation
-  { id: 'rfc8754', code: 'RFC 8754', name: 'IPv6 SRH (Type 4)', year: 2020, wg: '6MAN', status: 'rfc', x: 425, y: 380, role: 'Routing Header', links: ['rfc8986', 'rfc9602', 'rfc9800', 'd-hinsert'] },
+  { id: 'rfc8754', code: 'RFC 8754', name: 'IPv6 SRH (Type 4)', year: 2020, wg: '6MAN', status: 'rfc', x: 425, y: 380, role: 'Routing Header', links: ['rfc8986', 'rfc9602', 'rfc9800'] },
   { id: 'rfc8986', code: 'RFC 8986', name: 'SRv6 Net Prog', year: 2021, wg: 'SPRING', status: 'rfc', x: 560, y: 365, role: 'End · DT4/6 · PSP/USD', links: ['rfc9252', 'rfc9352', 'rfc9433', 'rfc9800', 'd-usid-old', 'd-gsid-old'] },
 
   // 2022-2023 Control, Overlay & 5G
