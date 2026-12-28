@@ -1,11 +1,11 @@
 {
   "name": "Segment Routing Atlas",
   "short_name": "SR Atlas",
-  "description": "Visual spatial atlas of IP/MPLS, SR-MPLS, SRv6, RFC 9800 uSID compression, ASIC silicon, IETF standards, 5G MUP, and optical transport.",
+  "description": "Segment routing explained visually from first principles.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#F5F3EE",
-  "theme_color": "#15181E",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "./favicon.svg",
