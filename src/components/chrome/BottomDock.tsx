@@ -1,68 +1,57 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { REALMS, type RealmId } from '../../data/realms';
-import { IconNext, IconPrev } from '../icons/TelcoIcons';
+import { IconAtlasMap, IconNext, IconPrev } from '../icons/TelcoIcons';
 
 interface BottomDockProps {
   activeRealm: RealmId;
   onNavigate: (id: RealmId) => void;
+  onOpenMap: () => void;
 }
 
-export const BottomDock: React.FC<BottomDockProps> = ({ activeRealm, onNavigate }) => {
-  const activeRef = useRef<HTMLButtonElement>(null);
+export const BottomDock: React.FC<BottomDockProps> = ({
+  activeRealm,
+  onNavigate,
+  onOpenMap,
+}) => {
   const idx = REALMS.findIndex((r) => r.id === activeRealm);
-  const prev = REALMS[(idx - 1 + REALMS.length) % REALMS.length];
-  const next = REALMS[(idx + 1) % REALMS.length];
-
-  useEffect(() => {
-    activeRef.current?.scrollIntoView({
-      inline: 'center',
-      block: 'nearest',
-      behavior: 'auto',
-    });
-  }, [activeRealm]);
+  const prev = idx > 0 ? REALMS[idx - 1] : null;
+  const next = idx < REALMS.length - 1 ? REALMS[idx + 1] : REALMS[0];
+  const current = REALMS[idx] ?? REALMS[0];
 
   return (
-    <nav className="bottom-dock" aria-label="Realm navigation dock">
-      <div className="bottom-dock__bar">
+    <nav className="story-bar" aria-label="Chapter story navigation">
+      <div className="story-bar__inner">
         <button
           type="button"
-          className="dock-btn"
-          onClick={() => onNavigate(prev.id)}
-          aria-label={`Previous realm: ${prev.title}`}
+          className="story-btn story-btn--back"
+          disabled={!prev}
+          onClick={() => prev && onNavigate(prev.id)}
+          aria-label={prev ? `Back to ${prev.title}` : 'At first chapter'}
         >
-          <IconPrev size={15} />
+          <IconPrev size={18} />
+          <span className="story-btn__hide-xs">Back</span>
         </button>
 
-        <span className="dock-divider" aria-hidden="true" />
-
-        {REALMS.map((r) => {
-          const isActive = r.id === activeRealm;
-          return (
-            <button
-              key={r.id}
-              ref={isActive ? activeRef : undefined}
-              type="button"
-              className={`dock-btn ${isActive ? 'dock-btn--active' : ''}`}
-              aria-current={isActive ? 'page' : undefined}
-              onClick={() => onNavigate(r.id)}
-            >
-              <span className="mono" style={{ fontSize: '0.64rem', opacity: isActive ? 0.85 : 0.55 }}>
-                {r.index}
-              </span>
-              <span>{r.shortTitle}</span>
-            </button>
-          );
-        })}
-
-        <span className="dock-divider" aria-hidden="true" />
+        <button
+          type="button"
+          className="story-btn story-btn--mid"
+          onClick={onOpenMap}
+          aria-label="Open all chapters map"
+        >
+          <IconAtlasMap size={17} />
+          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {current.index} · {current.shortTitle}
+          </span>
+        </button>
 
         <button
           type="button"
-          className="dock-btn"
+          className="story-btn story-btn--next"
           onClick={() => onNavigate(next.id)}
-          aria-label={`Next realm: ${next.title}`}
+          aria-label={idx < REALMS.length - 1 ? `Next: ${next.title}` : 'Restart from Chapter 1'}
         >
-          <IconNext size={15} />
+          <span>{idx < REALMS.length - 1 ? next.shortTitle : 'Restart'}</span>
+          <IconNext size={18} />
         </button>
       </div>
     </nav>

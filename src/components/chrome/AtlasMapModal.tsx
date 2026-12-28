@@ -22,14 +22,14 @@ interface AtlasMapModalProps {
 
 const renderIcon = (id: RealmId) => {
   switch (id) {
-    case 'atlas': return <IconAtlasMap size={18} />;
-    case 'first-principles': return <IconTiLfa size={18} />;
-    case 'packet-lab': return <IconPacketUsid size={18} />;
-    case 'asic-die': return <IconAsicDie size={18} />;
-    case 'standards': return <IconIetfRfc size={18} />;
-    case 'industry-splits': return <IconIndustrySplit size={18} />;
-    case 'mobile-5g': return <IconGNodeB size={18} />;
-    case 'optical-dc': return <IconOpticalRoadm size={18} />;
+    case 'start': return <IconAtlasMap size={22} />;
+    case 'evolution': return <IconTiLfa size={22} />;
+    case 'packets': return <IconPacketUsid size={22} />;
+    case 'silicon': return <IconAsicDie size={22} />;
+    case 'splits': return <IconIndustrySplit size={22} />;
+    case 'standards': return <IconIetfRfc size={22} />;
+    case 'mobile-5g': return <IconGNodeB size={22} />;
+    case 'optical-dc': return <IconOpticalRoadm size={22} />;
   }
 };
 
@@ -52,82 +52,75 @@ export const AtlasMapModal: React.FC<AtlasMapModalProps> = ({
     }
   }, [open]);
 
-  const handleBackdropClick = (e: React.MouseEvent<HTMLDialogElement>) => {
-    if (e.target === dialogRef.current) {
-      onClose();
-    }
-  };
-
   return (
     <dialog
       ref={dialogRef}
-      className="atlas-dialog"
+      className="journey-drawer"
+      aria-label="Chapter Journey Map"
       onCancel={(e) => {
         e.preventDefault();
         onClose();
       }}
-      onClick={handleBackdropClick}
-      aria-labelledby="atlas-map-title"
+      onClick={(e) => {
+        const sheet = dialogRef.current?.querySelector('.journey-drawer__sheet');
+        if (sheet && !sheet.contains(e.target as Node)) {
+          onClose();
+        }
+      }}
     >
-      <div className="map-dialog-inner">
-        <div className="map-dialog-head">
+      <div className="journey-drawer__sheet">
+        <div className="drawer-head">
           <div>
-            <h2 id="atlas-map-title" style={{ fontSize: 'var(--text-lg)' }}>
-              Atlas Navigation Map
-            </h2>
-            <div className="mono" style={{ fontSize: '0.68rem', color: 'var(--ink-secondary)', marginTop: '0.15rem' }}>
-              {visited.length} / {REALMS.length} realms explored · Jump anywhere
+            <h2 style={{ fontSize: 'var(--text-lg)' }}>Journey Map</h2>
+            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-secondary)', marginTop: '0.15rem' }}>
+              {visited.length} of {REALMS.length} chapters explored
             </div>
           </div>
           <button
             type="button"
-            className="rail-btn rail-btn--icon"
+            className="chrome-btn chrome-btn--icon"
             onClick={onClose}
-            aria-label="Close Atlas Map"
+            aria-label="Close chapter map"
+            autoFocus
           >
-            <IconClose size={17} />
+            <IconClose size={20} />
           </button>
         </div>
 
-        <div className="map-grid scroll-region">
+        <nav className="drawer-list" aria-label="Chapters">
           {REALMS.map((r) => {
             const isCurrent = r.id === activeRealm;
-            const isVisited = visited.includes(r.id);
+            const isSeen = visited.includes(r.id);
             return (
               <button
                 key={r.id}
                 type="button"
-                className={`map-tile ${isCurrent ? 'map-tile--current' : ''}`}
-                style={{ '--tile-accent': r.accent } as React.CSSProperties}
+                className={`drawer-chapter ${isCurrent ? 'drawer-chapter--current' : ''}`}
+                style={{ '--ch-accent': r.accent } as React.CSSProperties}
                 onClick={() => {
                   onNavigate(r.id);
                   onClose();
                 }}
               >
-                <div className="map-tile__head">
-                  <div className="map-tile__icon">{renderIcon(r.id)}</div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                    <span className="mono" style={{ fontSize: '0.65rem', color: 'var(--ink-tertiary)' }}>
+                <div className="drawer-chapter__icon">{renderIcon(r.id)}</div>
+                <div style={{ minInlineSize: 0 }}>
+                  <div className="drawer-chapter__title">
+                    <span className="mono" style={{ opacity: 0.55, marginRight: '0.35rem', fontSize: '0.9em' }}>
                       {r.index}
                     </span>
-                    {isCurrent ? (
-                      <span className="tag tag--rfc">HERE</span>
-                    ) : isVisited ? (
-                      <span className="tag tag--neutral">SEEN</span>
-                    ) : null}
+                    {r.title}
                   </div>
+                  <div className="drawer-chapter__desc">{r.plainSummary}</div>
                 </div>
-                <div className="map-tile__title">{r.title}</div>
-                <div className="map-tile__meta">{r.formula}</div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.25rem', marginTop: '0.15rem' }}>
-                  {r.tags.map((t) => (
-                    <span key={t} className="tag tag--neutral">{t}</span>
-                  ))}
-                </div>
+                {isCurrent ? (
+                  <span className="tag tag--rfc">NOW</span>
+                ) : isSeen ? (
+                  <span className="tag tag--neutral">✓</span>
+                ) : null}
               </button>
             );
           })}
-        </div>
+        </nav>
       </div>
     </dialog>
   );
